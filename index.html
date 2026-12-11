@@ -110,21 +110,22 @@
             </div>
             <div class="flex flex-col ml-4 leading-none" style="position: relative;">
                 <div id="hello_container">
-                    <svg id="hello-svg" data-name="hello" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582 197">
-                        <title>Hello</title>
+                    <svg id="hello-svg" data-name="hello" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582 197" role="img" aria-labelledby="hello-title">
+                        <title id="hello-title">Hello</title>
                         <path class="path path-1" d="M208,338c38-16.67,73.74-45.72,97.33-66,21.33-18.33,32.67-35.67,37.33-52.67C347.12,203.12,344,192,332,192c-11,0-21,10.33-24.94,27.68-4.52,19.89-22.06,107.82-29.39,149,15.67-72.33,36.33-81.33,53.67-81.33,22.33,0,24.67,18.67,19.42,39-5.43,21.07-7.42,44.32,17.91,44.32,18,0,35.53-8.17,52.67-20,14-9.67,23-24,23-40,0-13.42-8-23.33-20.67-23.33s-24.33,12-24.33,33.33c0,27,16.33,48,44,48,25.67,0,47.67-19.67,62-44.67,13.61-23.74,30.67-64.67,33.33-92.67s-5.33-36-18.67-36-24.67,17.33-28.67,43.33S486,302,491.33,330s28,37.67,46,37.67,38.17-15.67,52-37c16.54-25.51,35.87-67.45,38.67-102,2-24.67-8.67-33.33-20-33.33-14.67,0-23.33,13.33-28,38-4.5,23.81-8,64-2,94,4.64,23.21,25.33,40.33,44.67,40.33s32.67-19,36.67-42.33" transform="translate(-199 -183)"/>
                         <path class="path path-2" d="M697.33,287.33C672,287.33,661.33,305,659,327c-2.81,26.54,10.33,41.67,29.67,41.67,22,0,34.54-20.78,36.67-40.67,2-18.67-7.39-39.13-28-40.67" transform="translate(-199 -183)"/>
                         <path class="path path-3" d="M714.8,295.12c12.11,12.26,43.53,9.55,56.53-5.79" transform="translate(-199 -183)"/>
                         <line class="path path-4" x1="561" y1="181.67" x2="561" y2="181.67"/>
                     </svg>
                 </div>
-                <div class="font_inter text-xs text-gray-800 ml-4 leading-snug" style="margin-top: 64px;">I am Anshul Singh<br>and welcome to my webhome.</div>
+                <h1 class="font_inter text-xs text-gray-800 ml-4 leading-snug" style="margin-top: 64px;">I am Anshul Singh<br>and welcome to my webhome.</h1>
                 
                 
                 <div class="flex flex-row items-center mt-2 ml-4">
                     <a aria-label="LinkedIn profile (opens in new tab)" target="_blank" rel="noopener noreferrer" class="button_linkedin mr-2" href="https://www.linkedin.com/in/anshulpro/"><img class="h-4 w-4" src="assets/linkedin.svg" alt=""></a>
                     <a aria-label="GitHub profile (opens in new tab)" target="_blank" rel="noopener noreferrer" class="button_github mr-2" href="https://github.com/anshulpro"><img class="h-4 w-4" src="assets/github.svg" alt=""></a>
-                    <a aria-label="View my latest resume (opens in new tab)" target="_blank" rel="noopener noreferrer" class="button_resume hover:bg-gray-200" href="./documents/Anshul_Singh_DD.pdf">
+                    <!-- TEMP: resume button hidden; remove style="display:none" to restore -->
+                    <a style="display:none" aria-label="View my latest resume (opens in new tab)" target="_blank" rel="noopener noreferrer" class="button_resume hover:bg-gray-200" href="./documents/Anshul_Singh_DD.pdf">
                         <div class="font_inter text-xs text-blue-500"><b>Resume</b></div>
                         <img class="h-3 w-3 ml-1" src="assets/icon_external_link.svg" alt="" aria-hidden="true">
                     </a>
@@ -133,15 +134,17 @@
         </header>
         
         <!--Navigation switch-->
-        <nav id="nav_parent" role="tablist" aria-label="Content category">
+        <nav id="nav_parent" aria-label="Content category">
+            <div class="tab_group" role="tablist" aria-label="Content category">
             <button type="button" id="work_tab" role="tab" aria-selected="true" aria-controls="work_container" title="What I do on weekdays" class="tab_active">
                 <img src="/images/badge_24px.png" alt="" aria-hidden="true">
                 Work
             </button>
-            <button type="button" id="afterwork_tab" role="tab" aria-selected="false" aria-controls="afterwork_container" title="What I do post work and on weekends" class="tab_inactive">
+            <button type="button" id="afterwork_tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="afterwork_container" title="What I do post work and on weekends" class="tab_inactive">
                 <img src="/images/toy_train_24px.png" alt="" aria-hidden="true">
                 After Work
             </button>
+            </div>
         </nav>
 
         <!--separator--> 
@@ -171,9 +174,9 @@
 
                 <div id="tds_card_fold2">
                     <div class="flex flex-row">
-                        <p id="tds_ds_text"><span id="tds_tiny_text">tiny</span>DesignSystem</p>
+                        <h2 id="tds_ds_text"><span id="tds_tiny_text">tiny</span>DesignSystem</h2>
                     </div>
-                    <p id="tds_desc_text">design documentation of my own Design System built using React JS</p>
+                    <p id="tds_desc_text">design documentation of my own Design System built using React JS<span class="sr-only"> (opens in new tab)</span></p>
                     <div class="flex justify-between h-8">
                         <img
                             src="/images/WCAG_AA_badge.png"
@@ -206,7 +209,7 @@
 
                 <div id="timesheet_card_fold2">
                     <div class="flex flex-col">
-                        <p id="timesheet_title">Timesheet</p>
+                        <h2 id="timesheet_title">Timesheet</h2>
                     </div>
                     <p id="timesheet_desc_text">Research and Design of Timesheet on Keka Mobile app</p>
                 </div>
@@ -224,29 +227,29 @@
 
             <!-- Old Works card -->
             <div id="old_works" class="mb-1 mt-4 mb-4">
-                <div id="old_work_heading" class="text-gray-700">Few old work compilation : </div>
+                <h2 id="old_work_heading" class="text-gray-700">Few old work compilation : </h2>
                 <p class="text-gray-700 text-sm mb-4 italic">few of my old Design works</p>
                 <div id="old_work_container" class="text-gray-700">
                     <ul class="list-disc ml-4">
-                        <li class="mb-2"><div class="font-semibold">Service request tracker - Mobile app <a target="_blank" rel="noopener noreferrer" class="text-blue-500 pl-2" href="/documents/Water Purifier - Anshul Singh.pdf">
-                            View Design<span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
+                        <li class="mb-2"><div class="font-semibold">Service request tracker - Mobile app <a target="_blank" rel="noopener noreferrer" class="text_link pl-2" href="/documents/Water Purifier - Anshul Singh.pdf">
+                            View Design<span class="sr-only">: Service request tracker - Mobile app (opens in new tab)</span><span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
                             </a>
                             </div>Water purifier owners can manage (raise, track, close) service requests; also cross-selling other products manufactured by the company - Demo Work (~ 2 days) 
                         </li> 
-                        <li class="mb-2"><div class="font-semibold">Technician - A day at work <a target="_blank" rel="noopener noreferrer" class="text-blue-500 pl-2" href="/documents/A Day at Work - Technician.pdf">
-                            View Design<span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
+                        <li class="mb-2"><div class="font-semibold">Technician - A day at work <a target="_blank" rel="noopener noreferrer" class="text_link pl-2" href="/documents/A Day at Work - Technician.pdf">
+                            View Design<span class="sr-only">: Technician - A day at work (opens in new tab)</span><span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
                             </a>
                             </div>One of the user journey for a Technician that shows how his typical day might look like. He manages all his work (the work orders assigned to him) via a digital tablet. 
                         </li> 
-                        <li class="mb-2"><div class="font-semibold">Email Template - Pre & Post Health Check <a target="_blank" rel="noopener noreferrer" class="text-blue-500 pl-2" href="https://htmlpreview.github.io/?https://github.com/anshulpro/Health-Check-Template/blob/master/html_mailer_health_check_2.html">
-                            View Prototype<span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
-                            </a><a target="_blank" rel="noopener noreferrer" class="text-blue-500 pl-2" href="https://www.figma.com/file/MGdmxMxaJiwRLvHV2NPERJhq/Book-Appointment-Mailer?node-id=0%3A1">
-                            View Design<span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
+                        <li class="mb-2"><div class="font-semibold">Email Template - Pre & Post Health Check <a target="_blank" rel="noopener noreferrer" class="text_link pl-2" href="https://htmlpreview.github.io/?https://github.com/anshulpro/Health-Check-Template/blob/master/html_mailer_health_check_2.html">
+                            View Prototype<span class="sr-only">: Email Template - Pre & Post Health Check (opens in new tab)</span><span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
+                            </a><a target="_blank" rel="noopener noreferrer" class="text_link pl-2" href="https://www.figma.com/file/MGdmxMxaJiwRLvHV2NPERJhq/Book-Appointment-Mailer?node-id=0%3A1">
+                            View Design<span class="sr-only">: Email Template - Pre & Post Health Check (opens in new tab)</span><span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
                             </a>
                             </div>These email template were used by the backend developer; code triggers these emails along with notifications to users based on Health Check stages.
                         </li> 
-                        <li class="mb-2"><div class="font-semibold">Assign Crew Members to a Work Order - Web app | Dekstop <a target="_blank" rel="noopener noreferrer" class="text-blue-500 pl-2" href="/documents/Assign%20Crew%20Members%20to%20WO%20-%20Anshul%20Singh.pdf">
-                            View Design<span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
+                        <li class="mb-2"><div class="font-semibold">Assign Crew Members to a Work Order - Web app | Dekstop <a target="_blank" rel="noopener noreferrer" class="text_link pl-2" href="/documents/Assign%20Crew%20Members%20to%20WO%20-%20Anshul%20Singh.pdf">
+                            View Design<span class="sr-only">: Assign Crew Members to a Work Order (opens in new tab)</span><span><img class="h-3 w-3 inline-flex ml-1" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span>
                             </a>
                             </div>A Supervisor assigns a technician for each operation in a Work Order that is already created. Before proposing such a design it was done from the default SAP application (the backend). Design aimed to improve supervisor productivity, reduce error in assignment and easy to use. 
                         </li> 
@@ -258,61 +261,60 @@
         <!--after work-->
         <div id="afterwork_container" role="tabpanel" aria-labelledby="afterwork_tab" style="display: none;" class="flex-col items-center content-center mx-5 font_inter text-gray-800 mb-8">
             
+            <!--eInk Calendar-->
+            <div class="mx-3 card_800 text-gray-900 text-sm font-bold mt-2 mb-1"><h2>DIY Projects</h2></div>
+            <a id="eink_card" href="/other/einkCalendar/einkCalendar.html">
+                <img class="w-full" width="972" height="620" loading="lazy" decoding="async" src="/other/einkCalendar/einkCal_thumbnail.png" alt="low power eink display - Anshul Singh">
+            </a>
+
             <!--Other random Stuff-->
-            <div class="mx-3 card_800 text-gray-900 text-sm font-bold mt-2 -mb-2">Apps</div>
+            <div class="mx-3 card_800 text-gray-900 text-sm font-bold mt-2 -mb-2"><h2>Apps</h2></div>
             <div class="mx-3 pb-5 rounded mb-2 card_800 flex flex-col">
                 <div class="flex grid gap-4 flex-wrap">
                     <!-- calculate now -->
                     <div class="flex flex-col mr-6 justify-center items-center shrink-0 mt-4">
                         <a target="_blank" rel="noopener noreferrer" href="/other/Embedded Calculator/calculate_now.html">
                             <img class="app_icon shrink-0" width="80" height="80" loading="lazy" decoding="async" alt="" src="/other/Embedded Calculator/calculate_now.png">
-                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Calculate Now</div>
+                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Calculate Now<span class="sr-only"> (opens in new tab)</span></div>
                         </a>
                     </div>
                     <!-- Battleship Game -->
                     <div class="flex flex-col mr-4 justify-center items-center shrink-0 mt-4">
                         <a target="_blank" rel="noopener noreferrer" href="/other/Battleship Game/battleship.html">
                             <img class="app_icon" width="80" height="80" loading="lazy" decoding="async" alt="" src="/other/Battleship Game/battleship_icon.jpg">
-                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Battleship</div>
+                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Battleship<span class="sr-only"> (opens in new tab)</span></div>
                         </a>
                     </div>
                     <!-- Wordle Game -->
                     <div class="flex flex-col mr-4 justify-center items-center shrink-0 mt-4">
                         <a target="_blank" rel="noopener noreferrer" href="/other/Wordle/Wordle.html">
                             <img class="app_icon" width="80" height="80" loading="lazy" decoding="async" alt="" src="/other/Wordle/Wordle_icon.png">
-                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Wordle</div>
+                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Wordle<span class="sr-only"> (opens in new tab)</span></div>
                         </a>
                     </div>
                     <!-- virtual keyboard -->
                     <div class="flex flex-col mr-4 justify-center items-center shrink-0 mt-4">
                         <a target="_blank" rel="noopener noreferrer" href="/other/Virtual Keyboard/vc.html">
                             <img class="app_icon" width="80" height="80" loading="lazy" decoding="async" alt="" src="/other/Virtual Keyboard/virtual_keyboard.png">
-                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Virtual Keys</div>
+                            <div class="text-xs text-gray-700 text-center mt-1 font-medium">Virtual Keys<span class="sr-only"> (opens in new tab)</span></div>
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!--eInk Calendar-->
-            <div class="mx-3 card_800 text-gray-900 text-sm font-bold mt-2 mb-1">DIY Projects</div>
-            <a id="eink_card" href="/other/einkCalendar/einkCalendar.html">
-                <img class="w-full" width="972" height="620" loading="lazy" decoding="async" src="/other/einkCalendar/einkCal_thumbnail.png" alt="low power eink display - Anshul Singh">
-            </a>
-
             <!--Articles on web-->
             <div class="flex flex-col mx-3 bg-gray-100 p-5 rounded my-2 card_800">
-                <div class="text-gray-900 text-sm font-bold mb-1">Articles
-                </div>
+                <div class="text-gray-900 text-sm font-bold mb-1"><h2>Articles</h2></div>
                 <ul class="text-xs">
-                    <li>Conduct a interface audit<a class="text-blue-500 ml-1" href="https://medium.com/@anshulpro/conduct-an-interface-audit-288c7358df65">View<span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="external link icon"></span></a></li>
-                    <li>A decent 5.1 channel home theatre system setup<a class="text-blue-500 ml-1" href="https://medium.com/@anshulpro/a-decent-5-1-channel-home-theatre-system-setup-5b1ed877fb19">View<span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="external link icon"></span></a></li>
-                    <li>Driving two seven segment LED from Arduino<a class="text-blue-500 ml-1" href="https://www.instructables.com/Driving-Two-Seven-Segment-LED-from-Arduino/">View<span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="external link icon"></span></a></li>
+                    <li>Conduct a interface audit<a class="text_link ml-1" href="https://medium.com/@anshulpro/conduct-an-interface-audit-288c7358df65">View<span class="sr-only"> article: Conduct a interface audit</span><span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                    <li>A decent 5.1 channel home theatre system setup<a class="text_link ml-1" href="https://medium.com/@anshulpro/a-decent-5-1-channel-home-theatre-system-setup-5b1ed877fb19">View<span class="sr-only"> article: A decent 5.1 channel home theatre system setup</span><span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                    <li>Driving two seven segment LED from Arduino<a class="text_link ml-1" href="https://www.instructables.com/Driving-Two-Seven-Segment-LED-from-Arduino/">View<span class="sr-only"> article: Driving two seven segment LED from Arduino</span><span><img class="h-3 w-3 ml-1 inline-flex" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
                 </ul>
             </div>
             
             <!--Books-->
             <div class="mx-3 rounded card_800 mb-3 mt-3 bg-gray-100 overflow-hidden">
-                <div class="text-gray-900 text-sm font-bold mt-4 pl-4">Books
+                <div class="text-gray-900 text-sm font-bold mt-4 pl-4"><h2>Books</h2>
                     <div class="text-xs text-gray-800 mb-2 font-normal">Few of the books that I have read and I really like them</div>
                 </div>
                 <div id="books-wrapper" tabindex="0" role="region" aria-label="Books I have read; use arrow keys to scroll">
@@ -321,7 +323,7 @@
 
             <!--Gaming-->
             <div class="mx-3 bg-gray-100 p-5 rounded my-2 card_800">
-                <div class="text-gray-900 text-sm font-bold mb-1">Gaming
+                <div class="text-gray-900 text-sm font-bold mb-1"><h2>Gaming</h2>
                     <img class="mb-2 mt-2" width="1520" height="960" loading="lazy" decoding="async" src="/images/games_desktop.jpg" alt="Collage of game cover art">
                     <ul class="list-disc ml-4 text-xs text-gray-800 font-normal">
                         <li><em>Horizon Zero Dawn</em> - Brilliant Graphics, beautiful story that combines everthying (Man + machine + AI + Earth)</li>
@@ -334,7 +336,7 @@
 
             <!--3D prining-->
             <div class="mx-3 bg-gray-100 p-5 rounded my-2 card_800">
-                <div class="text-gray-900 text-sm font-bold mb-1">3D Printing
+                <div class="text-gray-900 text-sm font-bold mb-1"><h2>3D Printing</h2>
                     <div class="text-xs text-gray-800 mb-2 font-normal">Recently added a 3D Printer and started tinkering around it to print anything...</div>
                 </div>
                 <img class="mt-2 mb-2" width="1520" height="892" loading="lazy" decoding="async" src="/images/3d_printer.jpg" alt="My Bambu Lab A1 3D printer">
@@ -342,7 +344,7 @@
             
             <!--Sports-->
             <div class="mx-3 bg-gray-100 p-5 rounded my-2 card_800">
-                <div class="text-gray-900 text-sm font-bold mb-1">Sports
+                <div class="text-gray-900 text-sm font-bold mb-1"><h2>Sports</h2>
                     <ul class="list-disc ml-4 text-xs text-gray-800 font-normal">
                         <li><em>Badminton</em> - Started playing from 6th class onwards and never stopped. Proudly an Advanced Badminton Player.</li>
                         <li><em>Other</em> - Football, Cycling, Running (10km in 1:06)</li>

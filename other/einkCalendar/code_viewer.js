@@ -50,6 +50,5 @@ function copyCodeIno() {
     });
 }
 
-document.getElementById('go_back_button').addEventListener('click', () => { window.location.href = '/'; });
 document.getElementById('copy-btn').addEventListener('click', copyCode);
 document.getElementById('copy-btn-ino').addEventListener('click', copyCodeIno);

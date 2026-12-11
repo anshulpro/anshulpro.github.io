@@ -44,15 +44,15 @@
     <body>
         <main>
         <section>
-            <button type="button" id="go_back_button" aria-label="Go back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <a id="go_back_button" href="/#afterwork"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M20.0005 11H6.83047L9.71047 8.11998C10.1005 7.72998 10.1005 7.09998 9.71047 6.70998C9.32047 6.31998 8.69047 6.31998 8.30047 6.70998L3.71047 11.3C3.32047 11.69 3.32047 12.32 3.71047 12.71L8.30047 17.3C8.69047 17.69 9.32047 17.69 9.71047 17.3C10.1005 16.91 10.1005 16.28 9.71047 15.89L6.83047 13H20.0005C20.5505 13 21.0005 12.55 21.0005 12C21.0005 11.45 20.5505 11 20.0005 11Z" fill="black"/>
                 </svg>
-                Go back</button>
+                Back to home</a>
             <h1>Low Power eInk Display</h1>
-            <h2>Experimental DIY Project, Oct 2026</h2>
+            <p class="subtitle">Experimental DIY Project, Oct 2026</p>
             <br/>
-            <h3>What is this ?</h3>
-            <h4>A wall e-Ink display that can render anything (currently Calendar) for days/weeks and updates very infrequently via my home WiFi.</h4>
+            <h2>What is this ?</h2>
+            <p class="body-text">A wall e-Ink display that can render anything (currently Calendar) for days/weeks and updates very infrequently via my home WiFi.</p>
         </section>
 
         <figure class='picture-full-width'>
@@ -67,14 +67,14 @@
         </figure>
 
         <section>
-            <h3>What I wanted (a rough idea)?</h3>
+            <h2>What I wanted (a rough idea)?</h2>
             <ul>
                 <li>Build a sort of setup that I can experiment on eInk displays</li>
                 <li>Going end to end - Build the case, assembling parts, designing UI and tinkering with setup</li>
                 <li>An good excuse to work with ESP32 micro-controller</li>
             </ul>
             <br/>
-            <h3>How does it work? (for Calendar v1.0)</h3>
+            <h2>How does it work? (for Calendar v1.0)</h2>
             <ul>
                 <li>ESP32 wakes from deep sleep once a day (just after midnight) via internal timer</li>
                 <li>Fetches current date from a lightweight local server</li>
@@ -84,25 +84,25 @@
             <br/>
         </section>
 
-        <h3 class="section-label">Project Steps</h3>
+        <h2 class="section-label">Project Steps</h2>
 
         <!-- Step 1 -->
         <section>
-            <h3>Step 1 : Getting parts</h3>
-            <h4>Getting all the components to set the constraints ahead and based on this everything is build around.</h4>
+            <h2>Step 1 : Getting parts</h2>
+            <p class="body-text">Getting all the components to set the constraints ahead and based on this everything is build around.</p>
             <ol class="list-decimal" >
-                <li>ESP32 eink Display Driver Board<a class="view-link" href="https://www.waveshare.com/product/displays/e-paper/driver-boards/e-paper-esp32-driver-board.htm" target="_blank" rel="noopener noreferrer">View part<span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
-                <li>5.83 inch eInk display (Red/Yellow/Black/White) <a class="view-link" href="https://www.waveshare.com/5.83inch-e-paper-g.htm?sku=32788" target="_blank" rel="noopener noreferrer">View part<span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
-                <li>18650 LiPo battery - x1 <a class="view-link" href="https://robu.in/product/18650-battery-holder-development-board-compatible-with-raspberry-pi3b-3b/" target="_blank" rel="noopener noreferrer">View part<span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
-                <li>Single 18650 battery board (for charging and 3.3v DC supply to ESP32) <a class="view-link" href="https://robu.in/product/samsung-inr18650-25r-2500mah-li-ion-battery/" target="_blank" rel="noopener noreferrer">View part<span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
-                <li>38-Pin ESP32 Expansion Board (for seating EPS32 board and have easy access to all pins for future prototyping) <a class="view-link" href="https://www.amazon.in/dp/B0HLHCS6WT?ref=ppx_yo2ov_dt_b_fed_asin_title" target="_blank" rel="noopener noreferrer">View part<span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                <li>ESP32 eink Display Driver Board<a class="view-link" href="https://www.waveshare.com/product/displays/e-paper/driver-boards/e-paper-esp32-driver-board.htm" target="_blank" rel="noopener noreferrer">View part<span class="sr-only"> (opens in new tab)</span><span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                <li>5.83 inch eInk display (Red/Yellow/Black/White) <a class="view-link" href="https://www.waveshare.com/5.83inch-e-paper-g.htm?sku=32788" target="_blank" rel="noopener noreferrer">View part<span class="sr-only"> (opens in new tab)</span><span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                <li>18650 LiPo battery - x1 <a class="view-link" href="https://robu.in/product/18650-battery-holder-development-board-compatible-with-raspberry-pi3b-3b/" target="_blank" rel="noopener noreferrer">View part<span class="sr-only"> (opens in new tab)</span><span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                <li>Single 18650 battery board (for charging and 3.3v DC supply to ESP32) <a class="view-link" href="https://robu.in/product/samsung-inr18650-25r-2500mah-li-ion-battery/" target="_blank" rel="noopener noreferrer">View part<span class="sr-only"> (opens in new tab)</span><span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
+                <li>38-Pin ESP32 Expansion Board (for seating EPS32 board and have easy access to all pins for future prototyping) <a class="view-link" href="https://www.amazon.in/dp/B0HLHCS6WT?ref=ppx_yo2ov_dt_b_fed_asin_title" target="_blank" rel="noopener noreferrer">View part<span class="sr-only"> (opens in new tab)</span><span><img class="link-icon" src="/assets/icon_external_link.svg" alt="" aria-hidden="true"></span></a></li>
             </ol>
         </section>
 
         <!-- Step 2 -->
         <section>
-            <h3>Step 2 : Designing the enclosure</h3>
-            <h4>The enclosure was designed with 3 parts — the front panel, the main (back panel) and the back cover. Post designing I exported the 3 objects in .STL format for 3D printing.</h4>
+            <h2>Step 2 : Designing the enclosure</h2>
+            <p class="body-text">The enclosure was designed with 3 parts — the front panel, the main (back panel) and the back cover. Post designing I exported the 3 objects in .STL format for 3D printing.</p>
         </section>
 
         <figure class='picture-full-width'>
@@ -135,8 +135,8 @@
 
         <!-- Step 3 -->
         <section>
-            <h3>Step 3 : 3D printing</h3>
-            <h4>For 3D printing, I used my Bambu Lab A1 with a matt black PLA filament. I modified (from the default settings) and added 5mm brim on the outer edges since few test prints had shrinkage on corners. <br/> (will add Timelapse video next time 😎)</h4>
+            <h2>Step 3 : 3D printing</h2>
+            <p class="body-text">For 3D printing, I used my Bambu Lab A1 with a matt black PLA filament. I modified (from the default settings) and added 5mm brim on the outer edges since few test prints had shrinkage on corners. <br/> (will add Timelapse video next time 😎)</p>
         </section>
         <figure class='picture-full-width'>
             <img
@@ -151,8 +151,8 @@
         
         <!-- Step 4 -->
         <section>
-            <h3>Step 4 : Assembly of components</h3>
-            <h4>This is the most exciting step and all past hard-work comes together. </h4>
+            <h2>Step 4 : Assembly of components</h2>
+            <p class="body-text">This is the most exciting step and all past hard-work comes together. </p>
             <ol>
                 <li>Cleaned up 3D printed parts from the printer bed and deburred the edges.</li>
                 <li>Added brass inserts (M2.5x3x3) on the front panel and rear cover using soldering iron.</li>
@@ -177,8 +177,8 @@
 
         <!-- Step 5 -->
         <section>
-            <h3>Step 5 : UI Design</h3>
-            <h4>Designed a simple layout in Figma with 480 x 648px resolution frame and using a single monospace font -  Noto Sans Mono Bold</h4>
+            <h2>Step 5 : UI Design</h2>
+            <p class="body-text">Designed a simple layout in Figma with 480 x 648px resolution frame and using a single monospace font -  Noto Sans Mono Bold</p>
         </section>
 
         <figure class='picture-full-width'>
@@ -195,10 +195,10 @@
 
         <!-- Step 6 -->
         <section>
-            <h3>Step 6 : Testing and Uploading the code</h3>
-            <h4>Once the hardware was set, I booted up the Arduino IDE and installed all the dependencies to connect to the ESP32 board using USB-C. Post demo code that was given with the board, I fired-up Claude Code and handed the UI design for it to plan ahead.</h4>
+            <h2>Step 6 : Testing and Uploading the code</h2>
+            <p class="body-text">Once the hardware was set, I booted up the Arduino IDE and installed all the dependencies to connect to the ESP32 board using USB-C. Post demo code that was given with the board, I fired-up Claude Code and handed the UI design for it to plan ahead.</p>
             <br>
-            <h4>Only step before final sketch upload was to convert the font file (.ttf) into the C++ header library file(.h ) using the below python script.</h4>
+            <p class="body-text">Only step before final sketch upload was to convert the font file (.ttf) into the C++ header library file(.h ) using the below python script.</p>
         </section>
 
         <div class="code-block" id="code-viewer">
@@ -212,7 +212,7 @@
                     Copy
                 </button>
             </div>
-            <div class="code-body">
+            <div class="code-body" tabindex="0" role="region" aria-label="make_calendar_fonts.py source code">
                 <pre><code class="language-python" id="code-content"></code></pre>
             </div>
         </div>
@@ -227,7 +227,7 @@
         </figure>
 
         <section>
-            <h4>Once the font file was generated (CalFonts.h), compiled and uploaded the sketch to the ESP32 and flash - the e-Ink came to life. Voila !</h4>
+            <p class="body-text">Once the font file was generated (CalFonts.h), compiled and uploaded the sketch to the ESP32 and flash - the e-Ink came to life. Voila !</p>
         </section>
         
         <div class="code-block" id="code-viewer-ino">
@@ -241,16 +241,16 @@
                     Copy
                 </button>
             </div>
-            <div class="code-body">
+            <div class="code-body" tabindex="0" role="region" aria-label="Calendar.ino source code">
                 <pre><code class="language-cpp" id="code-content-ino"></code></pre>
             </div>
         </div>
 
         <section>
-            <h3>Learnings:</h3>
-            <h4>As I was building this project, lot of thoughts and ideas crossed my mind on what would I will do next time if I had to build this again.</h4> 
+            <h2>Learnings:</h2>
+            <p class="body-text">As I was building this project, lot of thoughts and ideas crossed my mind on what would I will do next time if I had to build this again.</p> 
             <br/> 
-            <h4>Some of the thoughts:</h4>
+            <p class="body-text">Some of the thoughts:</p>
             <ul>
                 <li>The front surface of the panel is textured due to the Textured PEI plate, I might prefer a smooth one to have a much better texture.</li>
                 <li>I did not optimize the parts for 3D printing, I could sense that and wasted lot of filament (on auto supports) and time while printing.</li>

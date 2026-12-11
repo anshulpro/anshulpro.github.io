@@ -27,14 +27,14 @@ main > figcaption {
     max-width: 720px;
     margin: 24px 0px;
 }
-h3.section-label {
+h2.section-label {
     width: 100%;
     max-width: 720px;
     margin: 8px 0 -16px 0;
     font-size: 16px;
     font-weight: 700;
 }
-h1,h2,h3,h4,h5,h6,li{
+h1,h2,h3,h4,h5,h6,.subtitle,.body-text,li{
     color: #3e3e3e;
     overflow-wrap: break-word;
     margin: 0;
@@ -57,10 +57,12 @@ p{
     line-height: 22px;
     letter-spacing: -0.43px;
     padding: 4px 8px 4px 8px;
+    width: fit-content;
     transform: translateX(-8px);
     border: none;
     background-color: transparent;
     color: #3e3e3e;
+    text-decoration: none;
     margin-bottom: 16px;
     border-radius: 4px;
     transition: background-color 200ms;
@@ -84,7 +86,7 @@ h1{
     margin-bottom: 4px;
     
 }
-h2{
+.subtitle{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;
@@ -93,14 +95,14 @@ h2{
     margin: 0;
     padding: 0;
 }
-h3{
+h2{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;
     font-weight: 700;
     line-height: 24px;
 }
-h4, li{
+.body-text, li{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;
@@ -202,6 +204,10 @@ p{
     background: #e8e8e8;
     color: #222;
 }
+.code-body:focus-visible {
+    outline: 2px solid #3d8af7;
+    outline-offset: -2px;
+}
 .code-body {
     max-height: 480px;
     overflow: auto;
@@ -212,7 +218,7 @@ p{
     display: block;
     margin: 0;
     background: #f6f8fa;
-    overflow-x: auto;
+    overflow: visible; /* .code-body scrolls, so there is a single keyboard stop */
 }
 .code-block pre code {
     all: initial;
@@ -235,7 +241,7 @@ p{
     width: 40px !important;
     padding: 0 12px 0 16px !important;
     margin-right: 10px !important;
-    color: #bbb !important;
+    color: #6a737d !important; /* 4.5:1 on the code background */
     text-align: right !important;
     user-select: none !important;
     border-right: 1px solid #e0e0e0 !important;
@@ -319,11 +325,11 @@ p{
 }
 
 .view-link {
-    color: #3b82f6;
+    color: #0367B8;
     margin-left: 4px;
     text-decoration: none;
 }
-.view-link:hover {
+.view-link:hover, .view-link:focus-visible {
     text-decoration: underline;
 }
 .link-icon {
@@ -353,3 +359,24 @@ p{
         margin-right: -2rem;
     }
 }
+
+/* text only for screen readers */
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* darker shades of the highlight.js GitHub theme so code text meets 4.5:1 */
+.code-block .hljs-doctag, .code-block .hljs-keyword, .code-block .hljs-meta .hljs-keyword,
+.code-block .hljs-template-tag, .code-block .hljs-template-variable, .code-block .hljs-type,
+.code-block .hljs-variable.language_{ color: #cf222e; }
+.code-block .hljs-built_in, .code-block .hljs-symbol{ color: #953800; }
+.code-block .hljs-name, .code-block .hljs-quote, .code-block .hljs-selector-tag,
+.code-block .hljs-selector-pseudo, .code-block .hljs-addition{ color: #116329; }

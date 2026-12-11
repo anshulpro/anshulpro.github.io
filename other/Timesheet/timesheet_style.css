@@ -24,7 +24,7 @@ main > section {
     margin: 24px 0px;
     max-width: 720px;
 }
-h1,h2,h3,h4,h5,h6,li{
+h1,h2,h3,h4,h5,h6,.subtitle,.body-text,li{
     color: #3e3e3e;
     overflow-wrap: break-word;
     text-wrap: balance;
@@ -47,10 +47,12 @@ p{
     line-height: 22px;
     letter-spacing: -0.43px;
     padding: 4px 8px 4px 8px;
+    width: fit-content;
     transform: translateX(-8px);
     border: none;
     background-color: transparent;
     color: #3e3e3e;
+    text-decoration: none;
     margin-bottom: 16px;
     border-radius: 4px;
     transition: background-color 200ms;
@@ -74,7 +76,7 @@ h1{
     margin-bottom: 4px;
     
 }
-h2{
+.subtitle{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;
@@ -83,14 +85,14 @@ h2{
     margin: 0;
     padding: 0;
 }
-h3{
+h2{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;
     font-weight: 700;
     line-height: 24px;
 }
-h4, li{
+.body-text, li{
     font-family: 'Inter';
     font-size: 14px;
     font-style: normal;

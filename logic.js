@@ -11,26 +11,71 @@ const afterworkTab = document.getElementById('afterwork_tab');
 const workContainer = document.getElementById('work_container');
 const afterworkContainer = document.getElementById('afterwork_container');
 
+//only the selected tab sits in the Tab order (roving tabindex)
 function activateWorkTab() {
     workContainer.style.display = 'flex';
     workTab.className = 'tab_active';
     workTab.setAttribute('aria-selected', 'true');
+    workTab.removeAttribute('tabindex');
     afterworkContainer.style.display = 'none';
     afterworkTab.className = 'tab_inactive';
     afterworkTab.setAttribute('aria-selected', 'false');
+    afterworkTab.setAttribute('tabindex', '-1');
 }
 
 function activateAfterworkTab() {
     afterworkContainer.style.display = 'flex';
     afterworkTab.className = 'tab_active';
     afterworkTab.setAttribute('aria-selected', 'true');
+    afterworkTab.removeAttribute('tabindex');
     workContainer.style.display = 'none';
     workTab.className = 'tab_inactive';
     workTab.setAttribute('aria-selected', 'false');
+    workTab.setAttribute('tabindex', '-1');
 }
 
-workTab.addEventListener('click', activateWorkTab);
-afterworkTab.addEventListener('click', activateAfterworkTab);
+//remember the chosen tab for this browser tab's session (survives reloads, back/forward
+//and coming back from a link) and mirror it in the URL as #afterwork, so it can be linked to
+const TAB_KEY = 'selectedTab';
+function rememberTab(name) {
+    try { sessionStorage.setItem(TAB_KEY, name); } catch (e) { /* storage blocked: URL still works */ }
+    const hash = name === 'afterwork' ? '#afterwork' : '';
+    if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+}
+function selectWork() { activateWorkTab(); rememberTab('work'); }
+function selectAfterwork() { activateAfterworkTab(); rememberTab('afterwork'); }
+
+workTab.addEventListener('click', selectWork);
+afterworkTab.addEventListener('click', selectAfterwork);
+
+//on load: a #afterwork link wins, else the tab last used in this session, else Work
+let savedTab = null;
+try { savedTab = sessionStorage.getItem(TAB_KEY); } catch (e) { /* storage blocked */ }
+if (location.hash === '#afterwork' || (location.hash === '' && savedTab === 'afterwork')) selectAfterwork();
+else if (location.hash === '#work') selectWork();
+
+//a #afterwork link followed while already on the page changes only the hash, not the page
+window.addEventListener('hashchange', () => {
+    if (location.hash === '#afterwork') selectAfterwork();
+    else if (location.hash === '#work' || location.hash === '') selectWork();
+});
+
+//arrow keys / Home / End move between tabs and select them
+const tabOrder = [[workTab, selectWork], [afterworkTab, selectAfterwork]];
+function onTabKeydown(e) {
+    const i = tabOrder.findIndex(([tab]) => tab === e.currentTarget);
+    let next;
+    if (e.key === 'ArrowRight') next = (i + 1) % tabOrder.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabOrder.length) % tabOrder.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabOrder.length - 1;
+    else return;
+    e.preventDefault();
+    tabOrder[next][1]();
+    tabOrder[next][0].focus();
+}
+workTab.addEventListener('keydown', onTabKeydown);
+afterworkTab.addEventListener('keydown', onTabKeydown);
 
 //books rail — fetch covers by ISBN13; swap in a title-only fallback if the cover fails
 const books = [

@@ -251,7 +251,7 @@ body{
 
 #tds_card, #timesheet_card{
     background-color: #E9E9FF;
-    max-width: 800px;
+    max-width: min(800px, calc(100% - 40px));
     margin: 20px;
     border-radius: 14px;
     transition: 
@@ -346,6 +346,10 @@ body{
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
+/* keep the one-word title inside the card on very narrow screens */
+@media (max-width: 360px){
+    #tds_ds_text, #timesheet_title{ font-size: 1.875rem; }
+}
 #tds_desc_text{
     color: #383838;
     font-family: Inter;
@@ -391,9 +395,18 @@ body{
     margin: 30px 0 20px 0;
 }
 
+/* inner wrapper holding the tablist; lays out like the nav itself */
+.tab_group{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+}
+
 /* button reset shared by tab buttons */
 .tab_active, .tab_inactive{
     font: inherit;
+    white-space: nowrap;
     border: none;
     cursor: pointer;
 }
@@ -618,4 +631,37 @@ body{
   z-index: 4;
   pointer-events: none;
   mix-blend-mode: overlay;
+}
+
+/* inline text links: accessible blue, underline on hover/focus */
+.text_link{
+    color: #0367B8;
+    text-decoration: none;
+}
+.text_link:hover, .text_link:focus-visible{
+    text-decoration: underline;
+}
+
+/* text only for screen readers */
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* respect the OS "reduce motion" setting: hello appears drawn, hovers snap instead of animating */
+@media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
